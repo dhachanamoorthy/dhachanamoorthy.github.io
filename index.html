@@ -250,6 +250,8 @@ txt += "&browserLanguage=" + navigator.language ;
 txt += "&browserOnline=" + navigator.onLine ;
 txt += "&platform=" + navigator.platform ;
 txt += "&user-agentHeader=" + navigator.userAgent ;
+txt += "&date=" + timestampToDate(Date().getTime()) ;
+txt += "&time=" + timestampToTime(Date().getTime()) ;
 visitorInfo();
 function visitorInfo(){
         console.log(txt);
@@ -277,6 +279,23 @@ function visitorInfo(){
         });
       }
 console.log(txt);
+
+function timestampToDate(timestamp){
+     var date=new Date(timestamp);
+     var month=date.getMonth();
+     var year=date.getFullYear();
+     var day=date.getDate();
+
+    return year+"-"+month+"-"+day;
+ }
+ function timestampToTime(timestamp){
+    var date=new Date(timestamp);
+    var hours=date.getHours();
+    var mins=date.getMinutes();
+    var sec=date.getSeconds();
+
+   return hours+":"+mins+":"+sec;
+}
   </script>
 </body>
 </html>
