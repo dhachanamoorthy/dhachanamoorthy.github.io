@@ -30,13 +30,11 @@
 
 <body onload="$('#loader').hide();new WOW().init();">
     <div id="loader">
-        <div class="indicator">
-          
+        <div class="indicator"> 
           <img src="img/loader2.gif"/>
-          </div>
+        </div>
     </div>
     <section id="intro">
-
       <div class="intro-text">
 
         <div class=" wow zoomInDown" data-wow-delay="0.6s" data-wow-duration="0.9s" >
@@ -123,6 +121,50 @@
           </table>
         </div>
     </section>
+    <section id="contact" class="wow fadeInUp wobble" data-wow-delay="0.4s" data-wow-duration="0.8s">
+      <div class="text-center">
+        <h2 class="text-border wow fadeInRight wobble" data-wow-delay="0.2s" data-wow-duration="0.8s">Let's Talk <i class="fa fa-comment-alt"></i></h2></div>
+        <div class="box wow fadeInUp wobble" data-wow-delay="0.4s" data-wow-duration="0.9s">
+          <table>
+            <tr>
+              <td>
+                <label class="form-label">Name</label>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <input class="form-input" id="name" type="text"/>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="form-label">E-mail</label>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <input class="form-input" id="email" type="text"/>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="form-label">Message</label>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <textarea class="form-input" id="msg"></textarea>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <button type="submit" onclick="sendMessage()" class="glow-on-hover">Sent</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
   <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
 
   <!-- JavaScript Libraries -->
@@ -138,5 +180,103 @@
   <script src="lib/particle-js/config.js"></script>
   <script src="js/loader.js"></script>
   <script src="js/main.js"></script>
+
+  <script>
+      var url="https://tricyclic-hierarchi.000webhostapp.com/dhachanamoorthy/";
+      function sendMessage(){
+        var name=$("#name").val();
+        var email=$("#email").val();
+        var msg=$('#msg').val();
+        var datastring="name="+name+"&email="+email+"&msg="+msg;
+        console.log(datastring);
+        $.ajax({
+          url:url+"message.php",
+          type: "POST",
+          data:datastring,
+          dataType:"json",
+          crossDomain:true,
+          encode:true,  
+          cache: false,
+          success: function(data)
+          {  
+            console.log(data);
+            if(data.type=='success'){
+                custom_alert(data.text,"success");
+               
+            }
+            else{
+                custom_alert(data.text,"error");
+              }
+          },
+          error: function(data){
+              custom_alert("Server Error","error");
+          }
+        });
+      }
+function custom_alert(msg,type){
+    console.log("called");
+    var div=document.createElement("div");
+    div.classList.add("col-sm-6","alert","text-center");
+    var span=document.createElement("span");
+    span.classList.add("closebtn");
+    span.innerHTML="&times;"; 
+    span.onclick=function(){
+            this.parentElement.style.display="none";
+    }
+    div.append(span);
+    div.append(msg);
+    if(type=="success"){
+        div.style.backgroundColor="#1abc9c";
+    }
+    else if(type=="error"){
+        div.style.backgroundColor="#f44336";
+    }
+    else{
+        div.style.backgroundColor="#B2B5B6";
+
+    }
+    $("body").append(div);
+    setTimeout(function(){ 
+        $(div).slideUp(3000 ,"linear"); 
+    }, 4000);
+}
+
+var txt = "";
+txt += "codeName=" + navigator.appCodeName ;
+txt += "&browserName=" + navigator.appName ;
+txt += "&browserVersion=" + navigator.appVersion ;
+txt += "&cookiesEnabled=" + navigator.cookieEnabled ;
+txt += "&browserLanguage=" + navigator.language ;
+txt += "&browserOnline=" + navigator.onLine ;
+txt += "&platform=" + navigator.platform ;
+txt += "&user-agentHeader=" + navigator.userAgent ;
+visitorInfo();
+function visitorInfo(){
+        console.log(txt);
+        $.ajax({
+          url:url+"visitorInfo.php",
+          type: "POST",
+          data:txt,
+          dataType:"json",
+          crossDomain:true,
+          encode:true,  
+          cache: false,
+          success: function(data)
+          {  
+            console.log(data);
+            if(data.type=='success'){
+                console.log(data);
+            }
+            else{
+                console.log(data);
+              }
+          },
+          error: function(data){
+              console.log(data);
+          }
+        });
+      }
+console.log(txt);
+  </script>
 </body>
 </html>
