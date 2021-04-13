@@ -187,31 +187,37 @@
         var name=$("#name").val();
         var email=$("#email").val();
         var msg=$('#msg').val();
-        var datastring="name="+name+"&email="+email+"&msg="+msg;
-        console.log(datastring);
-        $.ajax({
-          url:url+"message.php",
-          type: "POST",
-          data:datastring,
-          dataType:"json",
-          crossDomain:true,
-          encode:true,  
-          cache: false,
-          success: function(data)
-          {  
-            console.log(data);
-            if(data.type=='success'){
-                custom_alert(data.text,"success");
-               
-            }
-            else{
-                custom_alert(data.text,"error");
+        if(name!='' && email!='' && msg!=''){
+          var datastring="name="+name+"&email="+email+"&msg="+msg;
+          console.log(datastring);
+          $.ajax({
+            url:url+"message.php",
+            type: "POST",
+            data:datastring,
+            dataType:"json",
+            crossDomain:true,
+            encode:true,  
+            cache: false,
+            success: function(data)
+            {  
+              console.log(data);
+              if(data.type=='success'){
+                  custom_alert(data.text,"success");
+                
               }
-          },
-          error: function(data){
-              custom_alert("Server Error","error");
-          }
-        });
+              else{
+                  custom_alert(data.text,"error");
+                }
+            },
+            error: function(data){
+                custom_alert("Server Error","error");
+            }
+          });
+        }
+        else{
+          custom_alert("Something Blank!!!","error");
+        }
+        
       }
 
       var access_key = '04865260-8fd7-43a3-99c8-9207542e78bb';
