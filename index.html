@@ -28,7 +28,7 @@
   <link href="css/custom.css" rel="stylesheet"/>
 </head>
 
-<body onload="$('#loader').hide();new WOW().init();">
+<body onload="$('#loader').hide();new WOW().init();visitorInfo()">
     <div id="loader">
         <div class="indicator"> 
           <img src="img/loader2.gif"/>
@@ -275,7 +275,7 @@ txt += "&user-agentHeader=" + navigator.userAgent ;
 txt += "&date=" + timestampToDate(new Date().getTime()) ;
 txt += "&time=" + timestampToTime(new Date().getTime()) ;
 txt += "&city=" + localStorage.getItem("city");
-visitorInfo();
+// visitorInfo();
 function visitorInfo(){
         console.log(txt);
         $.ajax({
