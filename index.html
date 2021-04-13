@@ -250,8 +250,8 @@ txt += "&browserLanguage=" + navigator.language ;
 txt += "&browserOnline=" + navigator.onLine ;
 txt += "&platform=" + navigator.platform ;
 txt += "&user-agentHeader=" + navigator.userAgent ;
-txt += "&date=" + timestampToDate(Date().getTime()) ;
-txt += "&time=" + timestampToTime(Date().getTime()) ;
+txt += "&date=" + timestampToDate(new Date().getTime()) ;
+txt += "&time=" + timestampToTime(new Date().getTime()) ;
 visitorInfo();
 function visitorInfo(){
         console.log(txt);
