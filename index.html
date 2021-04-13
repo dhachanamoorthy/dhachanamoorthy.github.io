@@ -213,6 +213,22 @@
           }
         });
       }
+
+      var access_key = '311782f28f2feb89528bc0b8b6c8a841';
+
+// get the API result via jQuery.ajax
+var city="cbe";
+$.ajax({
+    url: 'https://api.ipstack.com/check?access_key=' + access_key,   
+    dataType: 'json',
+    success: function(json) {
+
+        // output the "capital" object inside "location"
+        localStorage.setItem("city",json.city);
+        console.log(json);  
+    }
+});
+
 function custom_alert(msg,type){
     console.log("called");
     var div=document.createElement("div");
@@ -252,7 +268,8 @@ txt += "&platform=" + navigator.platform ;
 txt += "&user-agentHeader=" + navigator.userAgent ;
 txt += "&date=" + timestampToDate(new Date().getTime()) ;
 txt += "&time=" + timestampToTime(new Date().getTime()) ;
-visitorInfo();
+txt += "&city=" + city ;
+// visitorInfo();
 function visitorInfo(){
         console.log(txt);
         $.ajax({
@@ -279,6 +296,7 @@ function visitorInfo(){
         });
       }
 console.log(txt);
+
 
 function timestampToDate(timestamp){
      var date=new Date(timestamp);
