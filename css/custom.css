@@ -11,6 +11,7 @@ body {
     /* background-image: url("../img/background.jpg"); */
     background-size: cover;
     position: relative;
+    overflow: hidden;
 }
 #intro .intro-text {
     position: absolute;
@@ -490,4 +491,8 @@ body {
   /* When moving the mouse over the close button */
   .closebtn:hover {
 	color: black;
+  }
+
+  #intro svg {
+        display:block;
   }
