@@ -83,7 +83,7 @@ txt += "&user-agentHeader=" + navigator.userAgent;
 txt += "&date=" + timestampToDate(new Date().getTime());
 txt += "&time=" + timestampToTime(new Date().getTime());
 txt += "&city=" + localStorage.getItem("city");
-// visitorInfo();
+ visitorInfo();
 function visitorInfo() {
     console.log(txt);
     $.ajax({
