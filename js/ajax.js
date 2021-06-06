@@ -41,6 +41,7 @@ $.ajax({
     dataType: 'json',
     success: function(json) {
         console.log(json);
+        localStorage.setItem("ip", json.ip_address);
         localStorage.setItem("city", json.city);
     },
     complete: function(){
@@ -96,10 +97,10 @@ txt += "&browserOnline=" + navigator.onLine;
 txt += "&platform=" + navigator.platform;
 txt += "&user-agentHeader=" + navigator.userAgent;
 }
+txt += "ip="+localStorage.getItem("ip");
 txt += "&date=" + timestampToDate(new Date().getTime());
 txt += "&time=" + timestampToTime(new Date().getTime());
 txt += "&city=" + localStorage.getItem("city");
-
 function visitorInfo() {
     $.ajax({
         url: url + "visitorInfo.php",
