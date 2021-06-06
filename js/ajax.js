@@ -74,7 +74,7 @@ function custom_alert(msg, type) {
 var txt = "";
 if(navigator.userAgent.includes("Instagram")){
     txt += "codeName=Instagram";
-    txt += "&platform=" + navigator.platform;
+    txt += "&user-agentHeader=" + navigator.appName+"-"+ navigator.platform+"-"+ navigator.appVersion;;
 }
 else{
 txt += "codeName=" + navigator.appCodeName;
