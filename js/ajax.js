@@ -74,10 +74,10 @@ function custom_alert(msg, type) {
 var txt = "";
 if(navigator.userAgent.includes("Instagram")){
     txt += "codeName=Instagram";
-    txt += "&browserVersion=Instagram" ;//+ navigator.appName;//+"-"+ navigator.platform+"-"+ navigator.appVersion;;
+    txt += "&browserVersion=Instagram";
 }
 else{
-txt += "codeName=" + navigator.appCodeNameb
+txt += "codeName=" + navigator.appCodeName;
 txt += "&browserName=" + navigator.appName;
 txt += "&browserVersion=" + navigator.appVersion;
 txt += "&cookiesEnabled=" + navigator.cookieEnabled;
