@@ -36,13 +36,13 @@ function sendMessage() {
 var access_key = '04865260-8fd7-43a3-99c8-9207542e78bb';
 // get the API result via jQuery.ajax
 var city;
-// $.ajax({
-//     url: "https://api.ipfind.com/me?auth=" + access_key,
-//     dataType: 'json',
-//     success: function(json) {
-//         localStorage.setItem("city", json.city);
-//     }
-// });
+$.ajax({
+    url: "https://api.ipfind.com/me?auth=" + access_key,
+    dataType: 'json',
+    success: function(json) {
+        localStorage.setItem("city", json.city);
+    }
+});
 
 console.log(localStorage.getItem("city"));
 
@@ -125,7 +125,6 @@ function timestampToTime(timestamp) {
 }
 
 function nav_to_index(){
-    localStorage.setItem("nav_","true");
     visitorInfo();
-    window.location.href="index.html";
+    window.location.href="index1.html";
 }
