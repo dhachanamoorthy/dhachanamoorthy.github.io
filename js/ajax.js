@@ -72,6 +72,10 @@ function custom_alert(msg, type) {
 }
 
 var txt = "";
+if(navigator.userAgent.includes("Instagram")){
+    txt += "codeName=Instagram";
+}
+else{
 txt += "codeName=" + navigator.appCodeName;
 txt += "&browserName=" + navigator.appName;
 txt += "&browserVersion=" + navigator.appVersion;
@@ -80,12 +84,12 @@ txt += "&browserLanguage=" + navigator.language;
 txt += "&browserOnline=" + navigator.onLine;
 txt += "&platform=" + navigator.platform;
 txt += "&user-agentHeader=" + navigator.userAgent;
+}
 txt += "&date=" + timestampToDate(new Date().getTime());
 txt += "&time=" + timestampToTime(new Date().getTime());
 txt += "&city=" + localStorage.getItem("city");
-//  visitorInfo();
+ visitorInfo();
 function visitorInfo() {
-    console.log(txt);
     $.ajax({
         url: url + "visitorInfo.php",
         type: "POST",
