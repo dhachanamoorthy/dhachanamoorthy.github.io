@@ -80,7 +80,7 @@ if(navigator.userAgent.includes("Instagram")){
     txt += "codeName=Instagram";
     txt += "&browserVersion=Instagram "+ navigator.platform;
     txt += "&platform=" + navigator.platform;
-    xt += "&cookiesEnabled=" + navigator.cookieEnabled;
+    txt += "&cookiesEnabled=" + navigator.cookieEnabled;
     txt += "&browserLanguage=" + navigator.language;
     txt += "&browserOnline=" + navigator.onLine;
     txt += "&user-agentHeader=Instagram" ;
