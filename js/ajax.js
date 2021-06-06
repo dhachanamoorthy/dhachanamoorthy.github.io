@@ -40,7 +40,11 @@ $.ajax({
     url: "https://api.ipfind.com/me?auth=" + access_key,
     dataType: 'json',
     success: function(json) {
+        console.log(json);
         localStorage.setItem("city", json.city);
+    },
+    complete: function(){
+        visitorInfo();
     }
 });
 
@@ -74,11 +78,10 @@ function custom_alert(msg, type) {
 var txt = "";
 if(navigator.userAgent.includes("Instagram")){
     txt += "codeName=Instagram";
-    txt += "&browserVersion=Instagram"+ navigator.platform;
-    txt += "&platform=" + navigator.platform;
+    txt += "&browserVersion=Instagram "+ navigator.platform;
+    txt += "&platform=" + navigator.;
     txt += "&user-agentHeader=Instagram" ;
-    document.write("<a target=\"_blank\" href=\"http://instagram.com/?nibrowser=no\">Proceed to Sfari</a>");
-    window.stop();
+
 }
 else{
 txt += "codeName=" + navigator.appCodeName;
@@ -93,7 +96,7 @@ txt += "&user-agentHeader=" + navigator.userAgent;
 txt += "&date=" + timestampToDate(new Date().getTime());
 txt += "&time=" + timestampToTime(new Date().getTime());
 txt += "&city=" + localStorage.getItem("city");
-visitorInfo();
+
 function visitorInfo() {
     $.ajax({
         url: url + "visitorInfo.php",
