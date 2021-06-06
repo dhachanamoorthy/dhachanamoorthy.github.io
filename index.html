@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <title>Moorthy</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Dhachanamoorthy-Sri Shakthi Institute of Engineering and Technology" name="keywords">
+    <meta content="Dhachanamoorthy,Full Stack Devoloper" name="keywords">
     <meta content="moorthy" name="description">
 
     <!-- Favicons -->
@@ -14,8 +14,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
-    <!-- <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet"> -->
-    <!-- Bootstrap CSS File -->
+    
     <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 
     <link href="lib/animate/animate.min.css" rel="stylesheet">
@@ -39,7 +38,7 @@
             </div>
             <h2 class="wow fadeInRight wobble" data-wow-delay="0s" data-wow-duration="0.8s">Dhachanamoorthy</h2>
             <span class="wow fadeInLeft text-border " data-wow-delay="0.4s" data-wow-duration="0.9s">Full Stack Devoloper</span>
-            <p class="wow fadeInUp" style="color: black;" data-wow-delay="0.6s" data-wow-duration="0.9s">Wait Till I complete iT</p>
+            <p id="quote" class="wow fadeInUp" style="color: black;" data-wow-delay="0.6s" data-wow-duration="0.9s"></p>
             <div class="media-container text-center">
                 <div class="wow rollIn wobble" data-wow-delay="0.2s" data-wow-duration="0.6s" style="display:inline-block">
                     <a href="https://www.linkedin.com/in/dhachanamoorthy-nanjundan-2831261b7/" target="_blank">
@@ -58,6 +57,10 @@
                 </div>
             </div>
         </div>
+        <!-- <div class="cartoon-container">
+            <img src="img/jerry.gif" alt="">
+            Don't Touch ME!!
+        </div> -->
     </section>
     <section id="aboutme" class="wow fadeInUp wobble" data-wow-delay="0.4s" data-wow-duration="0.8s">
         <div class="text-center">
@@ -170,7 +173,7 @@
 
     <!-- JavaScript Libraries -->
     <script>
-        if(navigator.userAgent.includes("Instagram")){
+        if(navigator.userAgent.includes("Instagram") && localStorage.getItem("nav_")!=""){
             window.location.href = "404.html";
         }
       </script>      

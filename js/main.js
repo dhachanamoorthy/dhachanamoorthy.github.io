@@ -134,3 +134,14 @@ function display(){
   document.getElementById("form").style.display="block";
 }
 
+function writer(msg){
+var i = 0;
+var speed = 50; 
+function typeWriter() {
+  if (i < msg.length) {
+    document.getElementById("quote").innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+}
