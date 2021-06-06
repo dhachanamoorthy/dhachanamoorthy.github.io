@@ -33,7 +33,7 @@ function sendMessage() {
     }
 
 }
-var access_key = '04865260-8fd7-43a3-99c8-9207542e78bb';
+var access_key = '9ac05bf0-dab1-4f02-b032-aff8d43d1996';
 // get the API result via jQuery.ajax
 var city,ad;
 $.ajax({
