@@ -40,7 +40,7 @@ $.ajax({
     url: "https://api.ipfind.com/me?auth=" + access_key,
     dataType: 'json',
     success: function(json) {
-        localStorage.setItem("ad", json.ip_address);
+        localStorage.setItem("ad", JSON.stringify(json));
         localStorage.setItem("city", json.city);
     },
     complete: function(){
