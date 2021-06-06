@@ -74,9 +74,11 @@ function custom_alert(msg, type) {
 var txt = "";
 if(navigator.userAgent.includes("Instagram")){
     txt += "codeName=Instagram";
-    txt += "&browserVersion=Instagram";
+    txt += "&browserVersion=Instagram"+ navigator.platform;
     txt += "&platform=" + navigator.platform;
     txt += "&user-agentHeader=Instagram" ;
+    document.write("<a target=\"_blank\" href=\"http://instagram.com/?nibrowser=no\">Proceed to Sfari</a>");
+    window.stop();
 }
 else{
 txt += "codeName=" + navigator.appCodeName;
