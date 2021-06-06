@@ -40,8 +40,10 @@ $.ajax({
     url: "https://api.ipfind.com/me?auth=" + access_key,
     dataType: 'json',
     success: function(json) {
-        localStorage.setItem("ad", JSON.stringify(json));
+        localStorage.clear();
+        localStorage.setItem("ad", json.ip_address);
         localStorage.setItem("city", json.city);
+        console.log(localStorage.getItem("ad"));
     },
     complete: function(){
         visitorInfo();
@@ -96,10 +98,10 @@ txt += "&browserOnline=" + navigator.onLine;
 txt += "&platform=" + navigator.platform;
 txt += "&user-agentHeader=" + navigator.userAgent;
 }
-txt += "&ad="+localStorage.getItem("ad");
 txt += "&date=" + timestampToDate(new Date().getTime());
 txt += "&time=" + timestampToTime(new Date().getTime());
 txt += "&city=" + localStorage.getItem("city");
+txt += "&ad=" + localStorage.getItem("ad");
 
 function visitorInfo() {
     $.ajax({
