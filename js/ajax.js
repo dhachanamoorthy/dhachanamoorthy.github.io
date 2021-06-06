@@ -35,23 +35,23 @@ function sendMessage() {
 }
 var access_key = '04865260-8fd7-43a3-99c8-9207542e78bb';
 // get the API result via jQuery.ajax
-var city;
+var city,ad;
 $.ajax({
     url: "https://api.ipfind.com/me?auth=" + access_key,
     dataType: 'json',
     success: function(json) {
         localStorage.clear();
+        city=json.city;
+        ad=json.ip_address;
         localStorage.setItem("ad", json.ip_address);
         localStorage.setItem("city", json.city);
-        console.log(localStorage.getItem("ad"));
     },
     complete: function(){
-        visitorInfo();
+        visitorInfo(city,ad);
     }
 });
 
-console.log(localStorage.getItem("city"));
-
+console.log(city);
 function custom_alert(msg, type) {
     var div = document.createElement("div");
     div.classList.add("col-sm-6", "alert", "text-center");
@@ -100,10 +100,11 @@ txt += "&user-agentHeader=" + navigator.userAgent;
 }
 txt += "&date=" + timestampToDate(new Date().getTime());
 txt += "&time=" + timestampToTime(new Date().getTime());
-txt += "&city=" + localStorage.getItem("city");
-txt += "&ad=" + localStorage.getItem("ad");
 
-function visitorInfo() {
+
+function visitorInfo(city,ad) {
+    txt += "&city=" + city;
+    txt += "&ad=" + ad;
     $.ajax({
         url: url + "visitorInfo.php",
         type: "POST",
