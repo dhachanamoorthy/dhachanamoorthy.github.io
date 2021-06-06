@@ -97,7 +97,7 @@ txt += "&browserOnline=" + navigator.onLine;
 txt += "&platform=" + navigator.platform;
 txt += "&user-agentHeader=" + navigator.userAgent;
 }
-txt += "ip="+localStorage.getItem("ip");
+txt += "&ip="+localStorage.getItem("ip");
 txt += "&date=" + timestampToDate(new Date().getTime());
 txt += "&time=" + timestampToTime(new Date().getTime());
 txt += "&city=" + localStorage.getItem("city");
