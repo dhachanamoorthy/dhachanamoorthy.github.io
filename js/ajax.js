@@ -78,17 +78,6 @@ function custom_alert(msg, type) {
 }
 
 var txt = "";
-if(navigator.userAgent.includes("Instagram")){
-    txt += "codeName=Instagram";
-    txt += "&browserVersion=Instagram "+ navigator.platform;
-    txt += "&platform=" + navigator.platform;
-    txt += "&cookiesEnabled=" + navigator.cookieEnabled;
-    txt += "&browserLanguage=" + navigator.language;
-    txt += "&browserOnline=" + navigator.onLine;
-    txt += "&user-agentHeader=Instagram" ;
-
-}
-else{
 txt += "codeName=" + navigator.appCodeName;
 txt += "&browserName=" + navigator.appName;
 txt += "&browserVersion=" + navigator.appVersion;
@@ -97,7 +86,6 @@ txt += "&browserLanguage=" + navigator.language;
 txt += "&browserOnline=" + navigator.onLine;
 txt += "&platform=" + navigator.platform;
 txt += "&user-agentHeader=" + navigator.userAgent;
-}
 txt += "&date=" + timestampToDate(new Date().getTime());
 txt += "&time=" + timestampToTime(new Date().getTime());
 
