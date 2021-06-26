@@ -33,7 +33,7 @@ function sendMessage() {
     }
 
 }
-var access_key = '9ac05bf0-dab1-4f02-b032-aff8d43d1996';
+// var access_key = '9ac05bf0-dab1-4f02-b032-aff8d43d1996';
 // get the API result via jQuery.ajax
 var city,ad;
 $.ajax({
@@ -47,7 +47,7 @@ $.ajax({
         localStorage.setItem("city", json.city);
     },
     complete: function(){
-        visitorInfo(city,ad);
+        // visitorInfo(city,ad);
     }
 });
 
@@ -130,9 +130,4 @@ function timestampToTime(timestamp) {
     var mins = date.getMinutes();
     var sec = date.getSeconds();
     return hours + ":" + mins + ":" + sec;
-}
-
-function nav_to_index(){
-    visitorInfo();
-    window.location.href="index1.html";
 }
