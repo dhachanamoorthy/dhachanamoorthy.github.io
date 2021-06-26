@@ -1,4 +1,3 @@
-
 jQuery(document).ready(function($) {
 
   // Header fixed and Back to top button
@@ -25,7 +24,7 @@ jQuery(document).ready(function($) {
   });
 
   // Initiate the wowjs animation library
-  
+
 
   // Initiate superfish on nav menu
   $('.nav-menu').superfish({
@@ -85,7 +84,7 @@ jQuery(document).ready(function($) {
         if ($('#header').length) {
           top_space = $('#header').outerHeight();
 
-          if( ! $('#header').hasClass('header-fixed') ) {
+          if (!$('#header').hasClass('header-fixed')) {
             top_space = top_space - 20;
           }
         }
@@ -130,18 +129,20 @@ jQuery(document).ready(function($) {
   // custom code
 
 });
-function display(){
-  document.getElementById("form").style.display="block";
+
+function display() {
+  document.getElementById("form").style.display = "block";
 }
 
-function writer(msg){
-var i = 0;
-var speed = 50; 
-function typeWriter() {
-  if (i < msg.length) {
-    document.getElementById("quote").innerHTML += msg.charAt(i);
-    i++;
-    setTimeout(typeWriter, speed);
+function writer(msg) {
+  var i = 0;
+  var speed = 50;
+
+  function typeWriter() {
+    if (i < msg.length) {
+      document.getElementById("quote").innerHTML += msg.charAt(i);
+      i++;
+      setTimeout(typeWriter, speed);
+    }
   }
-}
 }

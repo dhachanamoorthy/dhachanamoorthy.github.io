@@ -1,80 +1,81 @@
 var url = "https://tricyclic-hierarchi.000webhostapp.com/dhachanamoorthy/";
 
 function sendMessage() {
-    var name = $("#name").val();
-    var email = $("#email").val();
-    var msg = $('#msg').val();
-    if (name != '' && email != '' && msg != '') {
-        var datastring = "name=" + name + "&email=" + email + "&msg=" + msg;
-        console.log(datastring);
-        $.ajax({
-            url: url + "message.php",
-            type: "POST",
-            data: datastring,
-            dataType: "json",
-            crossDomain: true,
-            encode: true,
-            cache: false,
-            success: function(data) {
-                console.log(data);
-                if (data.type == 'success') {
-                    custom_alert(data.text, "success");
+  var name = $("#name").val();
+  var email = $("#email").val();
+  var msg = $('#msg').val();
+  if (name != '' && email != '' && msg != '') {
+    var datastring = "name=" + name + "&email=" + email + "&msg=" + msg;
+    console.log(datastring);
+    $.ajax({
+      url: url + "message.php",
+      type: "POST",
+      data: datastring,
+      dataType: "json",
+      crossDomain: true,
+      encode: true,
+      cache: false,
+      success: function(data) {
+        console.log(data);
+        if (data.type == 'success') {
+          custom_alert(data.text, "success");
 
-                } else {
-                    custom_alert(data.text, "error");
-                }
-            },
-            error: function(data) {
-                custom_alert("Server Error", "error");
-            }
-        });
-    } else {
-        custom_alert("Something Blank!!!", "error");
-    }
+        } else {
+          custom_alert(data.text, "error");
+        }
+      },
+      error: function(data) {
+        custom_alert("Server Error", "error");
+      }
+    });
+  } else {
+    custom_alert("Something Blank!!!", "error");
+  }
 
 }
 // var access_key = '9ac05bf0-dab1-4f02-b032-aff8d43d1996';
 // get the API result via jQuery.ajax
-var city,ad;
+var city, ad;
 $.ajax({
-    url: "https://api.ipfind.com/me?auth=" + access_key,
-    dataType: 'json',
-    success: function(json) {
-        localStorage.clear();
-        city=json.city;
-        ad=json.ip_address;
-        localStorage.setItem("ad", json.ip_address);
-        localStorage.setItem("city", json.city);
-    },
-    complete: function(){
-        // visitorInfo(city,ad);
-    }
+  url: "https://api.ipfind.com/me?auth=" + access_key,
+  dataType: 'json',
+  success: function(json) {
+    localStorage.clear();
+    city = json.city;
+    ad = json.ip_address;
+    localStorage.setItem("ad", json.ip_address);
+    localStorage.setItem("city", json.city);
+  },
+  complete: function() {
+    // visitorInfo(city,ad);
+  }
 });
 
 console.log(city);
-function custom_alert(msg, type) {
-    var div = document.createElement("div");
-    div.classList.add("col-sm-6", "alert", "text-center");
-    var span = document.createElement("span");
-    span.classList.add("closebtn");
-    span.innerHTML = "&times;";
-    span.onclick = function() {
-        this.parentElement.style.display = "none";
-    }
-    div.append(span);
-    div.append(msg);
-    if (type == "success") {
-        div.style.backgroundColor = "#1abc9c";
-    } else if (type == "error") {
-        div.style.backgroundColor = "#f44336";
-    } else {
-        div.style.backgroundColor = "#B2B5B6";
 
-    }
-    $("body").append(div);
-    setTimeout(function() {
-        $(div).slideUp(3000, "linear");
-    }, 4000);
+function custom_alert(msg, type) {
+  var div = document.createElement("div");
+  div.classList.add("col-sm-6", "alert", "text-center");
+  var span = document.createElement("span");
+  span.classList.add("closebtn");
+  span.innerHTML = "&times;";
+  span.onclick = function() {
+    this.parentElement.style.display = "none";
+  }
+  div.append(span);
+  div.append(msg);
+  if (type == "success") {
+    div.style.backgroundColor = "#1abc9c";
+  } else if (type == "error") {
+    div.style.backgroundColor = "#f44336";
+  } else {
+    div.style.backgroundColor = "#B2B5B6";
+
+  }
+  $("body").append(div);
+  setTimeout(function() {
+    $(div).slideUp(3000, "linear");
+  }, 4000);
 }
 
 var txt = "";
@@ -90,44 +91,44 @@ txt += "&date=" + timestampToDate(new Date().getTime());
 txt += "&time=" + timestampToTime(new Date().getTime());
 
 
-function visitorInfo(city,ad) {
-    txt += "&city=" + city;
-    txt += "&ad=" + ad;
-    $.ajax({
-        url: url + "visitorInfo.php",
-        type: "POST",
-        data: txt,
-        dataType: "json",
-        crossDomain: true,
-        encode: true,
-        cache: false,
-        success: function(data) {
-            console.log(txt);
-            console.log(data);
-            if (data.type == 'success') {
-                console.log(data);
-            } else {
-                console.log(data);
-            }
-        },
-        error: function(data) {
-            console.log(data);
-        }
-    });
+function visitorInfo(city, ad) {
+  txt += "&city=" + city;
+  txt += "&ad=" + ad;
+  $.ajax({
+    url: url + "visitorInfo.php",
+    type: "POST",
+    data: txt,
+    dataType: "json",
+    crossDomain: true,
+    encode: true,
+    cache: false,
+    success: function(data) {
+      console.log(txt);
+      console.log(data);
+      if (data.type == 'success') {
+        console.log(data);
+      } else {
+        console.log(data);
+      }
+    },
+    error: function(data) {
+      console.log(data);
+    }
+  });
 }
 
 function timestampToDate(timestamp) {
-    var date = new Date(timestamp);
-    var month = date.getMonth();
-    var year = date.getFullYear();
-    var day = date.getDate();
-    return year + "-" + month + "-" + day;
+  var date = new Date(timestamp);
+  var month = date.getMonth();
+  var year = date.getFullYear();
+  var day = date.getDate();
+  return year + "-" + month + "-" + day;
 }
 
 function timestampToTime(timestamp) {
-    var date = new Date(timestamp);
-    var hours = date.getHours();
-    var mins = date.getMinutes();
-    var sec = date.getSeconds();
-    return hours + ":" + mins + ":" + sec;
+  var date = new Date(timestamp);
+  var hours = date.getHours();
+  var mins = date.getMinutes();
+  var sec = date.getSeconds();
+  return hours + ":" + mins + ":" + sec;
 }
