@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AsciiPortrait from "@/components/AsciiPortrait";
 import Section from "@/components/Section";
 import ThemeToggle from "@/components/ThemeToggle";
 import TypedText from "@/components/TypedText";
@@ -34,31 +35,39 @@ export default async function Home() {
               <span className="h-3 w-3 rounded-full bg-green-400/80" />
               <span className="ml-3 text-xs text-muted">bash: ~/{site.name}</span>
             </div>
-            <div className="space-y-3 p-5 text-sm sm:text-base">
-              <p>
-                <span className="text-accent">$</span> whoami
-              </p>
-              <h1 className="text-3xl font-bold sm:text-5xl">{site.name}</h1>
-              <p>
-                <span className="text-accent">$</span> cat tagline.txt
-              </p>
-              <p className="text-muted">
-                <TypedText text={site.tagline} />
-              </p>
-              <p className="pt-2">
-                <a
-                  href="#projects"
-                  className="mr-3 inline-block rounded border border-accent px-3 py-1.5 text-accent hover:bg-accent hover:text-bg"
-                >
-                  ./view-projects
-                </a>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="inline-block rounded border border-line px-3 py-1.5 text-muted hover:border-accent hover:text-accent"
-                >
-                  ./contact-me
-                </a>
-              </p>
+            <div className="flex flex-col items-center gap-6 p-5 text-sm sm:text-base md:flex-row md:items-center md:justify-between">
+              <div className="w-full space-y-3 md:order-1">
+                <p>
+                  <span className="text-accent">$</span> whoami
+                </p>
+                <h1 className="text-3xl font-bold sm:text-5xl">{site.name}</h1>
+                <p>
+                  <span className="text-accent">$</span> cat tagline.txt
+                </p>
+                <p className="text-muted">
+                  <TypedText text={site.tagline} />
+                </p>
+                <p className="pt-2">
+                  <a
+                    href="#projects"
+                    className="mr-3 inline-block rounded border border-accent px-3 py-1.5 text-accent hover:bg-accent hover:text-bg"
+                  >
+                    ./view-projects
+                  </a>
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="inline-block rounded border border-line px-3 py-1.5 text-muted hover:border-accent hover:text-accent"
+                  >
+                    ./contact-me
+                  </a>
+                </p>
+              </div>
+              <div className="shrink-0 md:order-2">
+                <p className="mb-2 text-sm text-muted">
+                  <span className="text-accent">$</span> cat portrait.txt
+                </p>
+                <AsciiPortrait />
+              </div>
             </div>
           </div>
         </section>
