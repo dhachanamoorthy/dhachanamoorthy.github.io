@@ -11,7 +11,7 @@ export const site = {
     "I build full-stack web apps and developer tools with TypeScript, React and NestJS. Recent work includes a chess analyzer that pairs Stockfish with Claude, peer-to-peer file transfer over WebRTC, and a bridge for driving coding agents from a phone.",
   skills: {
     Frontend: ["TypeScript", "React", "Next.js", "Material UI", "Ant Design"],
-    Backend: ["Node.js", "NestJS", "PostgreSQL", "Sequelize", "Firebase", "JWT"],
+    Backend: ["Node.js", "NestJS", "Spring Boot", "PostgreSQL", "Sequelize", "Firebase", "JWT"],
     "Real-time & P2P": ["WebRTC", "Socket.IO"],
     "AI & tooling": ["Claude API", "Stockfish", "VS Code extensions", "Chrome extensions"],
     "Cloud & DevOps": ["Vercel", "Netlify", "AWS Elastic Beanstalk", "GitHub Actions"],
